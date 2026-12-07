@@ -1,0 +1,671 @@
+/* ===== TEMA: warna & font (ubah warna di sini) ===== */
+:root {
+  --bg:#fff5f3;
+  --surface:#fde6e6;
+  --card:#fffaf9;
+  --ink:#4a3033;
+  --soft:#85606a;
+  --rose:#c9808f;
+  --rose-d:#a85d70;
+  --line:#efc9cf;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Quicksand","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#2a1b1f;
+    --surface:#38252b;
+    --card:#33222a;
+    --ink:#fbe9e9;
+    --soft:#d3aab3;
+    --rose:#e79bab;
+    --rose-d:#f0b3c0;
+    --line:#5a3c46
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:#2a1b1f;
+  --surface:#38252b;
+  --card:#33222a;
+  --ink:#fbe9e9;
+  --soft:#d3aab3;
+  --rose:#e79bab;
+  --rose-d:#f0b3c0;
+  --line:#5a3c46
+}
+
+/* ===== DASAR ===== */
+html {
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  scroll-behavior:smooth
+}
+
+*,*::before,*::after {
+  box-sizing:border-box
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 17px/1.7 var(--sans);
+  overflow-x:hidden
+}
+
+img {
+  max-width:100%;
+  display:block
+}
+
+section {
+  padding:72px 22px;
+  max-width:880px;
+  margin:0 auto;
+  text-align:center
+}
+
+h1,h2,h3 {
+  font-family:var(--serif);
+  font-weight:500;
+  line-height:1.1;
+  margin:0
+}
+
+h2 {
+  font-size:clamp(34px,7vw,50px);
+  font-style:italic;
+  margin-bottom:10px
+}
+
+.sub {
+  color:var(--soft);
+  max-width:46ch;
+  margin:0 auto 34px
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding-top:48px;
+  position:relative
+}
+
+.hero small {
+  color:var(--soft);
+  letter-spacing:.04em
+}
+
+.big {
+  font-family:var(--serif);
+  font-size:clamp(120px,34vw,250px);
+  line-height:.8;
+  font-weight:600;
+  color:var(--rose);
+  margin:6px 0 0;
+  letter-spacing:-.02em
+}
+
+.hero h1 {
+  font-size:clamp(30px,7vw,48px);
+  font-style:italic
+}
+
+.arch {
+  width:min(250px,64vw);
+  aspect-ratio:4/5;
+  border-radius:999px 999px 24px 24px;
+  overflow:hidden;
+  border:5px solid var(--card);
+  box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgba(168,93,112,.22);
+  margin-top:10px
+}
+
+.arch img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:62% 38%
+}
+
+.hint {
+  margin-top:10px;
+  color:var(--soft);
+  font-size:14px
+}
+
+/* ===== HATI MELAYANG ===== */
+.hearts {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0
+}
+
+.hearts span {
+  position:absolute;
+  bottom:-30px;
+  color:var(--rose);
+  opacity:.5;
+  animation:up linear forwards
+}
+
+@keyframes up {
+  to {
+    transform:translateY(-110vh) rotate(25deg);
+    opacity:0
+  }
+}
+
+main,section {
+  position:relative;
+  z-index:1
+}
+
+/* ===== HITUNG HARI ===== */
+.count {
+  background:var(--surface);
+  max-width:none;
+  border-block:1px solid var(--line)
+}
+
+.count>div {
+  max-width:880px;
+  margin:auto
+}
+
+.cd {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  max-width:520px;
+  margin:0 auto 20px
+}
+
+.cd div {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 4px
+}
+
+.cd b {
+  display:block;
+  font:600 clamp(30px,8vw,46px)/1 var(--serif);
+  color:var(--rose-d);
+  font-variant-numeric:tabular-nums
+}
+
+.cd span {
+  font-size:13px;
+  color:var(--soft)
+}
+
+.total {
+  color:var(--soft);
+  font-size:15px
+}
+
+/* ===== TIMELINE ===== */
+.tl {
+  position:relative;
+  max-width:640px;
+  margin:0 auto;
+  text-align:left;
+  padding-left:34px
+}
+
+.tl::before {
+  content:"";
+  position:absolute;
+  left:8px;
+  top:6px;
+  bottom:6px;
+  width:2px;
+  background:var(--line)
+}
+
+.ev {
+  position:relative;
+  margin-bottom:34px
+}
+
+.ev::before {
+  content:"♥";
+  position:absolute;
+  left:-34px;
+  top:0;
+  width:18px;
+  text-align:center;
+  font-size:16px;
+  color:var(--rose);
+  background:var(--bg);
+  line-height:1.5
+}
+
+.ev time {
+  font:italic 600 21px var(--serif);
+  color:var(--rose-d)
+}
+
+.ev h3 {
+  font-size:26px;
+  margin:2px 0 6px
+}
+
+.ev p {
+  margin:0;
+  color:var(--soft)
+}
+
+.ev .ph {
+  margin-top:12px;
+  width:min(230px,100%);
+  aspect-ratio:4/5;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid var(--line)
+}
+
+.ev .ph img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:62% 38%
+}
+
+.edit {
+  font-size:13px;
+  color:var(--rose-d);
+  border:1px dashed var(--rose);
+  border-radius:10px;
+  padding:2px 8px;
+  display:inline-block;
+  margin-top:8px
+}
+
+/* ===== TOMBOL ===== */
+button {
+  font:600 16px var(--sans);
+  cursor:pointer;
+  border:0;
+  border-radius:999px;
+  padding:12px 26px;
+  background:var(--rose-d);
+  color:#fff
+}
+
+button:hover {
+  filter:brightness(1.08)
+}
+
+button:focus-visible,.opt:focus-visible {
+  outline:3px solid var(--rose);
+  outline-offset:3px
+}
+
+/* ===== SURAT ===== */
+.letter {
+  max-width:600px;
+  margin:26px auto 0;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px 6px 26px 26px;
+  padding:30px 26px;
+  text-align:left;
+  font:500 21px/1.75 var(--serif);
+  box-shadow:0 14px 34px rgba(168,93,112,.15);
+  animation:open .6s ease both
+}
+
+.letter[hidden] {
+  display:none
+}
+
+.letter p {
+  margin:0 0 14px
+}
+
+.letter .sign {
+  text-align:right;
+  font-style:italic;
+  margin:0;
+  color:var(--rose-d)
+}
+
+@keyframes open {
+  from {
+    opacity:0;
+    transform:translateY(-10px) scale(.98)
+  }
+}
+
+/* ===== KUIS ===== */
+.quiz {
+  background:var(--surface);
+  max-width:none;
+  border-top:1px solid var(--line)
+}
+
+.qbox {
+  max-width:560px;
+  margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:26px 20px;
+  text-align:left
+}
+
+.qmeta {
+  color:var(--soft);
+  font-size:14px;
+  margin-bottom:6px
+}
+
+.qbox h3 {
+  font-size:28px;
+  margin-bottom:16px
+}
+
+.opt {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--bg);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:12px 16px;
+  margin-bottom:10px;
+  font-weight:500
+}
+
+.opt.ok {
+  background:#d9efdc;
+  border-color:#6fb37b;
+  color:#24472b
+}
+
+.opt.no {
+  background:#f7d4d8;
+  border-color:#d4707f;
+  color:#5a1f2a
+}
+
+.fb {
+  min-height:28px;
+  margin:6px 0 12px;
+  color:var(--soft)
+}
+
+.qbox .next {
+  display:block;
+  margin:0 auto
+}
+
+.res {
+  text-align:center
+}
+
+.res .big {
+  font-size:96px;
+  margin-bottom:10px
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding:50px 22px calc(50px + env(safe-area-inset-bottom,0px));
+  text-align:center;
+  color:var(--soft);
+  font:italic 500 22px var(--serif)
+}
+
+/* ===== BOLA FOTO: ukuran kartu (--w) dan jari-jari bola (--R) ===== */
+:root {
+  --w:76px;
+  --R:138px
+}
+
+@media (min-width:640px) {
+  :root {
+    --w:100px;
+    --R:215px
+  }
+}
+
+body.lock {
+  overflow:hidden
+}
+
+/* ===== LAYAR PEMBUKA ===== */
+.gate {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  text-align:center;
+  padding:24px
+}
+
+.gate small {
+  color:var(--soft)
+}
+
+.gate h1 {
+  font-size:clamp(38px,10vw,64px);
+  font-style:italic
+}
+
+.gate p {
+  margin:0;
+  color:var(--soft)
+}
+
+.gate button {
+  font-size:18px;
+  padding:14px 34px;
+  animation:pulse 1.8s ease-in-out infinite
+}
+
+@keyframes pulse {
+  50% {
+    transform:scale(1.06)
+  }
+}
+
+.globe {
+  position:relative;
+  height:calc(var(--R)*2 + 190px);
+  perspective:1100px;
+  display:grid;
+  place-items:center;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none
+}
+
+.globe:active {
+  cursor:grabbing
+}
+
+.globe::before {
+  content:"365";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:calc(var(--R)*2);
+  height:calc(var(--R)*2);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--surface),transparent 72%);
+  display:grid;
+  place-items:center;
+  font:600 calc(var(--R)*.6)/1 var(--serif);
+  color:var(--rose);
+  opacity:.35
+}
+
+.sphere {
+  position:relative;
+  width:0;
+  height:0;
+  transform-style:preserve-3d
+}
+
+.gc {
+  position:absolute;
+  left:0;
+  top:0;
+  width:var(--w);
+  padding:4px;
+  border:0;
+  border-radius:6px;
+  background:#fff;
+  box-shadow:0 8px 20px rgba(120,60,75,.3);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  cursor:pointer;
+  transform:rotateY(var(--t)) rotateX(var(--l)) translateZ(var(--R)) translate(-50%,-50%)
+}
+
+.gc.ls {
+  width:calc(var(--w)*1.55)
+}
+
+.gc img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:3px;
+  pointer-events:none
+}
+
+.gc:focus-visible {
+  outline:3px solid var(--rose-d)
+}
+
+/* ===== TAMPILAN FOTO BESAR ===== */
+.lb {
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:rgba(40,20,26,.9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:56px 12px
+}
+
+.lb[hidden] {
+  display:none
+}
+
+.lb img {
+  max-width:min(92vw,900px);
+  max-height:78svh;
+  border:7px solid #fff;
+  border-radius:6px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  animation:open .35s ease both
+}
+
+.lbtn {
+  position:absolute;
+  width:46px;
+  height:46px;
+  padding:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.2);
+  color:#fff;
+  font-size:26px;
+  line-height:1;
+  display:grid;
+  place-items:center
+}
+
+.lbtn.x {
+  top:calc(12px + env(safe-area-inset-top,0px));
+  right:14px;
+  font-size:20px
+}
+
+.lbtn.pv {
+  left:8px;
+  top:50%;
+  margin-top:-23px
+}
+
+.lbtn.nx {
+  right:8px;
+  top:50%;
+  margin-top:-23px
+}
+
+.cnt {
+  position:absolute;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  left:0;
+  right:0;
+  text-align:center;
+  color:#fff;
+  font-size:14px;
+  opacity:.85
+}
+
+/* ===== TOMBOL MUSIK ===== */
+.mus {
+  position:fixed;
+  right:14px;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:30;
+  width:46px;
+  height:46px;
+  padding:0;
+  font-size:22px;
+  box-shadow:0 6px 18px rgba(120,60,75,.35)
+}
+
+.mus[hidden] {
+  display:none
+}
+
+.mus.off {
+  opacity:.55
+}
+
+/* ===== GERAK DIKURANGI (aksesibilitas) ===== */
+@media (prefers-reduced-motion:reduce) {
+  .gate button {
+    animation:none
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .hearts {
+    display:none
+  }
+  .letter {
+    animation:none
+  }
+  html {
+    scroll-behavior:auto
+  }
+}
+
