@@ -78,15 +78,17 @@ const CONFIG = {
     "assets/photos/foto-11.jpg",
     "assets/photos/foto-12.jpg",
     "assets/photos/foto-13.jpg",
-    "assets/photos/fotoboo.jpeg"
+    "assets/photos/fotoboo.jpeg",
+    "assets/photos/image.jpeg",
+    "assets/photos/moment luarbiasa.jpeg"
   ],
 
   /* ---------- Surat ---------- */
   letter: {
     to: "Untuk Gyvana Hafizah Syan,",
     paragraphs: [
-      "Hari ini genap 365 hari sejak kita resmi bersama. Rasanya baru kemarin kita duduk di Kopi Wonomakmur, canggung, malu-malu, dan sama-sama belum tahu bakal sejauh ini.",
-      "Terima kasih sudah jadi orang yang menjulurkan lidah paling lucu di setiap foto kita, yang bikin hari biasa terasa spesial. Terima kasih juga sudah sabar sama aku di hari-hari yang tidak mudah.",
+      "Hari ini genap 365 hari sejak kita resmi bersama. Rasanya baru kemarin kita kenal, canggung, malu-malu, dan sama-sama belum tahu bakal sejauh ini.",
+      "Terima kasih sudah jadi orang yang mau dengerin keluh kesah ku, yang bikin hari biasa terasa spesial. Terima kasih juga sudah sabar sama aku di hari-hari yang tidak mudah.",
       "[Tulis di sini hal yang paling kamu syukuri darinya, satu kebiasaan kecilnya yang kamu suka, dan harapanmu untuk tahun kedua.]",
       "Semoga 365 hari ini cuma pembuka. Aku masih ingin lihat kamu tertawa di banyak hari berikutnya."
     ],
@@ -127,5 +129,5 @@ const CONFIG = {
 
   /* ---------- Lagu ----------
      Taruh file MP3 di assets/music/ lalu isi nama filenya. Kosongkan "" jika tanpa lagu. */
-  music: { file: "" }
+  music: { file: "assets/music/Nadhif Basalamah - kota ini tak sama tanpamu.mp3" }
 };
