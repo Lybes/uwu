@@ -48,10 +48,12 @@ const CONFIG = {
       photo: "assets/photos/couple.jpg" },
     { date: "7 Desember 2025", title: "Resmi jadian",
       text: "Delapan hari setelah first date, kita memutuskan untuk jalan bareng." },
-    { date: "[isi tanggal]", title: "Jalan-jalan pertama kita", todo: true,
-      text: "Ganti dengan cerita tempat pertama yang kalian datangi bareng setelah jadian." },
-    { date: "[isi tanggal]", title: "Momen paling lucu", todo: true,
-      text: "Tulis kejadian konyol yang masih bikin kalian ketawa sampai sekarang." },
+    { date: "24 Maret 2026", title: "Foto Boot Pertama", todo: false,
+      text: "Pertama kali kita foto boot dan di hari ini aku bener bener happy bisa ngenterin kamu ke solo", 
+      photo: "assets/photos/fotoboo.jpeg"},
+    { date: "11 Juli 2026", title: "Salah satu momen luar biasa", todo: false,
+      text: "Moment paling luarbiasa sih pas kita kemalang, dan aku makasih banget iku pertamakali juga aku liat napis iso se exsited itu.",
+      photo: "assets/photos/moment luarbiasa.jpeg" },
     { date: "7 Desember 2026", title: "365 hari",
       text: "Satu tahun penuh. Terima kasih sudah bertahan dan tumbuh bareng." }
   ],
@@ -59,7 +61,7 @@ const CONFIG = {
   /* ---------- Bola foto ----------
      Taruh foto di assets/photos/ lalu tulis namanya di sini.
      Orientasi (tegak/mendatar) dikenali otomatis. */
-  globe: { speed: 0.2, tilt: -12 },            // speed: 0 = tidak berputar sendiri
+  globe: { speed: 0.2, tilt: -13 },            // speed: 0 = tidak berputar sendiri
   photos: [
     "assets/photos/couple.jpg",
     "assets/photos/solo.jpg",
@@ -75,7 +77,8 @@ const CONFIG = {
     "assets/photos/foto-10.jpg",
     "assets/photos/foto-11.jpg",
     "assets/photos/foto-12.jpg",
-    "assets/photos/foto-13.jpg"
+    "assets/photos/foto-13.jpg",
+    "assets/photos/fotoboo.jpeg"
   ],
 
   /* ---------- Surat ---------- */
